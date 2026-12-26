@@ -24,19 +24,44 @@ Reminder apps tell you to send a message. This one **sends it**.
 
 ## Features
 
+### Schedule
 - **Really automatic.** The message goes out at its time, with no "send" to press and no browser tab to keep open.
-- **Stays out of the way.** Close the window and it keeps working from the system tray.
-- **Quick to schedule.** Pick a contact, write, and choose a time or a shortcut such as "Tomorrow 9 AM".
-- **You stay in control.** Edit, delete or send now, and see what was sent and what failed.
-- **Survives restarts.** Messages, contacts and settings are saved on your computer.
-- **Reconnects by itself** after the internet drops.
+- Pick a contact or type a phone number.
+- Choose a date and time, or a shortcut: **+15 minutes, +1 hour, tomorrow 9 AM, tomorrow 6 PM**.
+- Emoji buttons for quick greetings.
+
+### Stay in control
+- One queue for scheduled, sent and failed messages, with the reason when one fails.
+- Edit, delete, or send now.
+- Open any message to see its details and delivery status.
+
+### Set it and forget it
+- Close the window and it keeps working from the **system tray**.
+- Reconnects by itself after the internet drops.
+- Messages, contacts and settings are saved on your computer and survive restarts.
+- Link your account once with a QR code.
+
+### Appearance
+- **System, light or dark.**
 
 ## Screenshots
 
 <table>
   <tr>
+    <th width="50%">Light</th>
+    <th width="50%">Dark</th>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/messages.png" alt="Schedule queue"><br><sub>Schedule queue</sub></td>
+    <td width="50%"><img src="docs/screenshots/messages-dark.png" alt="Schedule queue, dark"><br><sub>Schedule queue, dark</sub></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/schedule.png" alt="Schedule a message"><br><sub>Schedule a message</sub></td>
+    <td width="50%"><img src="docs/screenshots/schedule-dark.png" alt="Schedule a message, dark"><br><sub>Schedule a message, dark</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/settings.png" alt="Settings and appearance"><br><sub>Settings and appearance</sub></td>
+    <td width="50%"><img src="docs/screenshots/settings-dark.png" alt="Settings and appearance, dark"><br><sub>Settings and appearance, dark</sub></td>
   </tr>
 </table>
 
