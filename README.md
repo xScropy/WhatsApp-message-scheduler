@@ -1,68 +1,86 @@
-# 📱 WhatsApp Message Scheduler (Desktop Edition)
+<p align="center"><img src="docs/banner.png" alt="WhatsApp Message Scheduler: write it now, it sends itself at the right time"></p>
 
-A standalone Windows desktop application for scheduling and automatically sending WhatsApp messages using the **WhatsApp Multi-Device Protocol (Baileys)**.
+<p align="center">
+  <a href="https://github.com/xScropy/WhatsApp-message-scheduler/releases/latest"><img src="https://img.shields.io/github/v/release/xScropy/WhatsApp-message-scheduler?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="https://github.com/xScropy/WhatsApp-message-scheduler/releases"><img src="https://img.shields.io/github/downloads/xScropy/WhatsApp-message-scheduler/total?style=flat-square" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-444?style=flat-square" alt="Platform: Windows">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-444?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/xScropy/WhatsApp-message-scheduler"><img src="https://img.shields.io/github/stars/xScropy/WhatsApp-message-scheduler?style=flat-square" alt="Stars"></a>
+</p>
 
-Unlike basic reminder apps, this application **actually delivers WhatsApp messages automatically** in the background at the exact scheduled date and time without requiring you to click "send" or keep a browser open.
+<p align="center">
+  <a href="#install">Download</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#before-you-use-it">Before you use it</a> ·
+  <a href="#build-from-source">Build</a>
+</p>
 
----
+# WhatsApp Message Scheduler
 
-## ✨ Features
+Birthday wishes at midnight, a reminder before the meeting, a follow-up on Monday morning. Write the message when you think of it, pick a time, and it is sent for you.
 
-- 🖥️ **Native Desktop App**: Runs as a standalone Windows application.
-- 🤖 **100% Automated**: Scheduled messages are dispatched directly in the background.
-- 📉 **System Tray Support**: Close the window, and the app minimizes to the system tray to keep running 24/7.
-- 💾 **Local SQLite Database**: All scheduled messages, contacts, and settings are saved locally and persist across computer restarts.
-- 📲 **Zero Browser Overhead**: Powered by `@whiskeysockets/baileys` directly in Node.js — no heavy headless browser needed.
-- 🔄 **Auto-Reconnect**: Handles internet drops and automatically reconnects to WhatsApp.
+Reminder apps tell you to send a message. This one **sends it**.
 
----
+## Features
 
-## 🚀 Installation & Usage
+- **Really automatic.** The message goes out at its time, with no "send" to press and no browser tab to keep open.
+- **Stays out of the way.** Close the window and it keeps working from the system tray.
+- **Quick to schedule.** Pick a contact, write, and choose a time or a shortcut such as "Tomorrow 9 AM".
+- **You stay in control.** Edit, delete or send now, and see what was sent and what failed.
+- **Survives restarts.** Messages, contacts and settings are saved on your computer.
+- **Reconnects by itself** after the internet drops.
 
-1. **Download the App:**
-   - Go to the [Releases](../../releases/latest) page on GitHub.
-   - Download the latest `WhatsApp-Scheduler-Setup-x.x.x.exe` file.
+## Screenshots
 
-2. **Install:**
-   - Double-click the downloaded `.exe` file to install the application.
-   - It will automatically create shortcuts on your Desktop and Start Menu.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/messages.png" alt="Schedule queue"><br><sub>Schedule queue</sub></td>
+    <td width="50%"><img src="docs/screenshots/schedule.png" alt="Schedule a message"><br><sub>Schedule a message</sub></td>
+  </tr>
+</table>
 
-3. **Connect WhatsApp:**
-   - Open the app and click the **Settings** icon (gear) in the top right.
-   - Click **Manage** under WhatsApp Account.
-   - Scan the QR code using your WhatsApp mobile app (Linked Devices -> Link a Device).
+<p align="center"><sub>Screens show sample data.</sub></p>
 
-4. **Schedule a Message:**
-   - Click the **Schedule Message** button at the bottom.
-   - Enter the recipient's phone number and the message text.
-   - Choose the date and time, and click Schedule.
-   - You can safely close the window! The app will minimize to the System Tray and send the message at the exact time in the background.
+## Install
 
----
+1. Download `WhatsApp-Scheduler-Setup-x.x.x.exe` from the [latest release](https://github.com/xScropy/WhatsApp-message-scheduler/releases/latest) and run it.
+2. In the app, open **Settings**, then **Manage** under *WhatsApp Account*.
+3. On your phone, open WhatsApp, go to **Linked devices**, choose **Link a device** and scan the QR code.
 
-## 👨‍💻 Development Setup
+The file is not code-signed. If Windows SmartScreen appears, choose **More info**, then **Run anyway**.
 
-If you want to run the app from source or contribute to the project:
+**Schedule your first message:** press **Schedule Message**, choose the contact, write the text and pick the time.
+
+## Before you use it
+
+> [!WARNING]
+> This is an independent project. It is not made, approved or supported by WhatsApp or Meta. It connects through [Baileys](https://github.com/WhiskeySockets/Baileys), an unofficial library, and WhatsApp may restrict accounts that use unofficial clients. Use it for personal messages to people who expect them, never for bulk or unsolicited messages.
+
+- The computer must be on and connected at the scheduled time.
+- Anyone with access to your Windows account can reach the linked session. You can end it any time from **Linked devices** on your phone.
+
+## Build from source
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the application in development mode
-npm start
-
-# Build the Windows Installer (.exe)
-npm run build
+npm start        # run in development
+npm run build    # make the Windows installer
 ```
 
----
+| Part | Built with |
+|---|---|
+| Interface | Plain JavaScript and CSS |
+| Desktop app | Electron |
+| Storage | SQLite through `sql.js` |
+| WhatsApp connection | `@whiskeysockets/baileys` |
 
-## 🛠️ Architecture
+## Contributing
 
-- **Frontend**: Vanilla JS, CSS Variables, IPC Renderer calls.
-- **Backend**: Electron Main Process.
-- **Database**: `sql.js` (SQLite compiled to WASM — zero native dependencies).
-- **WhatsApp**: `@whiskeysockets/baileys` Multi-Device library.
+Bug reports and ideas are welcome in [Issues](https://github.com/xScropy/WhatsApp-message-scheduler/issues). For code, open a pull request that does one thing and says how you tested it.
 
-## 📝 License
-MIT License
+If this is useful to you, a star helps other people find it.
+
+## License
+
+[MIT](LICENSE) © xScropy
